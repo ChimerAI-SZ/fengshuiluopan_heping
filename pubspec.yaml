@@ -1,0 +1,45 @@
+name: luopan_app
+description: "24山风水堪舆罗盘 - 专业风水方位测量工具"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.10.8
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # 状态管理
+  flutter_riverpod: ^2.6.1
+
+  # 数据库 (Isar community fork, actively maintained)
+  isar_community: ^3.3.0
+  isar_community_flutter_libs: ^3.3.0
+  path_provider: ^2.1.5
+
+  # 地图 (高德)
+  amap_map: ^1.0.15
+  x_amap_base: ^1.0.3
+  amap_flutter_location: ^3.0.0
+
+  # 传感器 (指南针)
+  flutter_compass: ^0.8.1
+
+  # 权限管理
+  permission_handler: ^11.3.1
+
+  # 工具
+  uuid: ^4.5.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  isar_community_generator: ^3.3.0
+  build_runner: ^2.4.14
+
+flutter:
+  uses-material-design: true
