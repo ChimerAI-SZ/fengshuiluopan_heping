@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'dart:io' show Platform;
 
-import 'features/map_view/map_page.dart';
+import 'main_page.dart';
 import 'features/map_view_linux/map_page_linux.dart';
 
 class LuopanApp extends StatelessWidget {
@@ -18,7 +18,7 @@ class LuopanApp extends StatelessWidget {
     } else if (Platform.isLinux) {
       homePage = const MapPageLinux(); // Linux 使用模拟版
     } else {
-      homePage = const MapPage(); // Android/iOS 使用真实版
+      homePage = const MainPage(); // Android/iOS 使用带 Tab 导航的主页面
     }
 
     return ProviderScope(

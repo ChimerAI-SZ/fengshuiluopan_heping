@@ -141,7 +141,7 @@ class MapStateNotifier extends StateNotifier<MapState> {
     final cases = await _caseRepo.getAllCases();
     int caseId;
     if (cases.isEmpty) {
-      caseId = await _caseRepo.createCase('默认案例');
+      caseId = await _caseRepo.createCase(title: '默认案例');
     } else {
       caseId = cases.first.id;
     }

@@ -1,13 +1,23 @@
 import 'package:isar_community/isar.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../database.dart';
 import '../models/feng_shui_case.dart';
 import '../models/geo_point.dart';
+
+/// CaseRepository Provider
+final caseRepositoryProvider = Provider<CaseRepository>((ref) {
+  return CaseRepository();
+});
 
 class CaseRepository {
   Future<Isar> get _db => AppDatabase.instance;
 
   /// 创建案例
-  Future<int> createCase(String title, {String? description, int type = 0}) async {
+  Future<int> createCase({
+    required String title,
+    String? description,
+    int type = 0,
+  }) async {
     final db = await _db;
     final now = DateTime.now();
     final fCase = FengShuiCase()
@@ -32,10 +42,19 @@ class CaseRepository {
   }
 
   /// 更新案例
-  Future<void> updateCase(FengShuiCase fCase) async {
+  Future<void> updateCase(
+    int id, {
+    required String title,
+    String? description,
+  }) async {
     final db = await _db;
-    fCase.updatedAt = DateTime.now();
-    await db.writeTxn(() => db.fengShuiCases.put(fCase));
+    final fCase = await db.fengShuiCases.get(id);
+    if (fCase != null) {
+      fCase.title = title;
+      fCase.description = description;
+      fCase.updatedAt = DateTime.now();
+      await db.writeTxn(() => db.fengShuiCases.put(fCase));
+    }
   }
 
   /// 删除案例 (同时删除关联点位)

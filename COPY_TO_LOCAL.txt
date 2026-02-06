@@ -1,0 +1,60 @@
+# 📦 将项目复制到本地电脑
+
+## 方法 1：使用 scp（推荐）
+
+在你的本地电脑上打开终端，运行以下命令：
+
+```bash
+scp -r heping@183.240.204.56:/home/heping/luopan_app ~/luopan_app
+```
+
+输入服务器密码后，项目将被复制到 `~/luopan_app`
+
+---
+
+## 方法 2：使用 rsync（更快，支持断点续传）
+
+```bash
+rsync -avz --progress heping@183.240.204.56:/home/heping/luopan_app ~/
+```
+
+---
+
+## 方法 3：打包后下载
+
+### 在服务器上打包：
+```bash
+cd /home/heping
+tar -czf luopan_app.tar.gz luopan_app
+```
+
+### 在本地电脑下载：
+```bash
+scp heping@183.240.204.56:/home/heping/luopan_app.tar.gz ~/
+cd ~
+tar -xzf luopan_app.tar.gz
+```
+
+---
+
+## 复制完成后
+
+1. 进入项目目录：
+   ```bash
+   cd ~/luopan_app
+   ```
+
+2. 查看测试指南：
+   ```bash
+   cat LOCAL_TESTING_GUIDE.md
+   ```
+
+3. 安装依赖并运行：
+   ```bash
+   flutter pub get
+   flutter run
+   ```
+
+---
+
+**提示**：如果你使用 Windows，可以使用 WinSCP 或 FileZilla 等工具进行文件传输。
