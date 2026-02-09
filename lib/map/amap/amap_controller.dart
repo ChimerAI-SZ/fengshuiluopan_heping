@@ -19,6 +19,7 @@ class AMapControllerAdapter implements IMapController, IMapListener {
   // 当前状态
   double _currentZoom = 15.0;
   LuopanLatLng _currentCenter = const LuopanLatLng(39.909187, 116.397451);
+  double _currentBearing = 0.0; // 当前地图旋转角度
   MapLayerType _mapType = MapLayerType.normal;
 
   // 覆盖物缓存 (声明式渲染: AMapWidget 需要完整的 Set)
@@ -70,9 +71,11 @@ class AMapControllerAdapter implements IMapController, IMapListener {
       position.target.longitude,
     );
     _currentZoom = position.zoom;
+    _currentBearing = position.bearing; // 获取地图旋转角度
     _cameraMoveController.add(LuopanCameraPosition(
       target: _currentCenter,
       zoom: _currentZoom,
+      bearing: _currentBearing,
     ));
   }
 
@@ -82,9 +85,11 @@ class AMapControllerAdapter implements IMapController, IMapListener {
       position.target.longitude,
     );
     _currentZoom = position.zoom;
+    _currentBearing = position.bearing; // 获取地图旋转角度
     _cameraIdleController.add(LuopanCameraPosition(
       target: _currentCenter,
       zoom: _currentZoom,
+      bearing: _currentBearing,
     ));
   }
 

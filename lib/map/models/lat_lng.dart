@@ -34,9 +34,11 @@ class LuopanLatLngBounds {
 class LuopanCameraPosition {
   final LuopanLatLng target;
   final double zoom;
+  final double bearing; // 地图旋转角度 (0-360度，0度为正北)
 
   const LuopanCameraPosition({
     required this.target,
     required this.zoom,
+    this.bearing = 0.0,
   });
 }

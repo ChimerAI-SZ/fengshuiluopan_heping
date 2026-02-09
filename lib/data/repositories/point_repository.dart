@@ -1,6 +1,12 @@
 import 'package:isar_community/isar.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../database.dart';
 import '../models/geo_point.dart';
+
+/// Point Repository Provider
+final pointRepositoryProvider = Provider<PointRepository>((ref) {
+  return PointRepository();
+});
 
 class PointRepository {
   Future<Isar> get _db => AppDatabase.instance;
